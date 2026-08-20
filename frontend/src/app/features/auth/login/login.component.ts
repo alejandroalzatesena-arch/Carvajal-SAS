@@ -18,6 +18,9 @@ export class LoginComponent {
     private authService: AuthService,
     private router: Router
   ) {
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate(['/products']);
+    }
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]]
@@ -34,7 +37,7 @@ export class LoginComponent {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMessage = err.error?.message || 'Credenciales incorrectas';
+        this.errorMessage = err.error?.message || 'Credenciales incorrectas. Verifica tu correo y contraseña.';
       }
     });
   }

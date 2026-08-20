@@ -1,4 +1,12 @@
 .main-content {
-  min-height: calc(100vh - 60px);
+  min-height: calc(100vh - 60px - 50px);
   background: #f5f5f5;
+}
+
+.app-footer {
+  background: #1a237e;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 0.8rem 1rem;
+  font-size: 0.8rem;
 }

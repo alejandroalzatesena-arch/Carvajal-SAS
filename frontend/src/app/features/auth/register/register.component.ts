@@ -18,6 +18,9 @@ export class RegisterComponent {
     private authService: AuthService,
     private router: Router
   ) {
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate(['/products']);
+    }
     this.registerForm = this.fb.group({
       fullName: ['', [Validators.required, Validators.maxLength(120)]],
       email: ['', [Validators.required, Validators.email]],
@@ -35,7 +38,7 @@ export class RegisterComponent {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMessage = err.error?.message || 'Error al registrar';
+        this.errorMessage = err.error?.message || 'Error al registrar. El correo podría ya estar en uso.';
       }
     });
   }

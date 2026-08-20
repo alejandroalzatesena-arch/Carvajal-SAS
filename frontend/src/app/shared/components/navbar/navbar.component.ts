@@ -20,8 +20,17 @@ export class NavbarComponent {
     this.menuOpen = !this.menuOpen;
   }
 
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
   logout(): void {
     this.authService.logout();
+    this.closeMenu();
     this.router.navigate(['/auth/login']);
+  }
+
+  get userInitial(): string {
+    return this.currentUser?.fullName?.charAt(0)?.toUpperCase() || '?';
   }
 }
