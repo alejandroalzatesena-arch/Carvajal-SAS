@@ -1,17 +1,40 @@
 <div class="catalog-container">
   <h2>Catálogo de Productos</h2>
 
+  <div class="filters-bar">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Buscar productos..."
+        [ngModel]="searchQuery"
+        (ngModelChange)="onSearchChange($event)">
+    </div>
+    <div class="category-filter">
+      <select [ngModel]="selectedCategory" (ngModelChange)="onCategoryChange($event)">
+        <option value="">Todas las categorías</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+    <button class="btn-clear" *ngIf="searchQuery || selectedCategory" (click)="clearFilters()">
+      Limpiar filtros
+    </button>
+  </div>
+
   <app-loading-spinner *ngIf="loading" message="Cargando productos..."></app-loading-spinner>
 
   <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
 
-  <div class="product-grid" *ngIf="!loading && products.length > 0">
-    <div class="product-card" *ngFor="let product of products">
+  <div class="results-info" *ngIf="!loading">
+    {{ filteredProducts.length }} producto(s) encontrado(s)
+  </div>
+
+  <div class="product-grid" *ngIf="!loading && filteredProducts.length > 0">
+    <div class="product-card" *ngFor="let product of filteredProducts">
       <div class="product-image">
         <img [src]="product.imageUrl || 'https://via.placeholder.com/300x200?text=Producto'" [alt]="product.name">
+        <span class="product-category-tag">{{ product.category }}</span>
       </div>
       <div class="product-info">
-        <span class="product-category">{{ product.category }}</span>
         <h3>{{ product.name }}</h3>
         <p class="product-description">{{ product.description }}</p>
         <div class="product-footer">
@@ -22,14 +45,21 @@
           *ngIf="authService.isAuthenticated()"
           class="btn-wishlist"
           [disabled]="product.stock === 0 || addingId === product.id"
+          [class.added]="addedProductId === product.id"
           (click)="addToWishlist(product)">
-          {{ addingId === product.id ? 'Agregando...' : '+ A lista de deseos' }}
+          <span *ngIf="addedProductId === product.id">✓ Agregado</span>
+          <span *ngIf="addedProductId !== product.id && addingId === product.id">Agregando...</span>
+          <span *ngIf="addedProductId !== product.id && addingId !== product.id">+ A lista de deseos</span>
         </button>
+        <p class="login-hint" *ngIf="!authService.isAuthenticated()">
+          <a routerLink="/auth/login">Inicia sesión</a> para agregar a tu lista
+        </p>
       </div>
     </div>
   </div>
 
-  <div class="empty-state" *ngIf="!loading && products.length === 0">
-    <p>No hay productos disponibles</p>
+  <div class="empty-state" *ngIf="!loading && filteredProducts.length === 0">
+    <p>No se encontraron productos con los filtros seleccionados</p>
+    <button class="btn-primary" (click)="clearFilters()">Ver todos los productos</button>
   </div>
 </div>
