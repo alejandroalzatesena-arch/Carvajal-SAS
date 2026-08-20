@@ -48,7 +48,6 @@ public class WishlistService {
                 });
     }
 
-    @Transactional(readOnly = true)
     public List<WishlistItem> listItems(Long userId) {
         Wishlist wishlist = getOrCreateByUser(userId);
         return wishlistItemRepository.findByWishlistId(wishlist.getId());
@@ -93,7 +92,6 @@ public class WishlistService {
         recordHistory(wishlist, item.getProduct(), WishlistAction.REMOVED);
     }
 
-    @Transactional(readOnly = true)
     public List<WishlistHistory> getHistory(Long userId) {
         Wishlist wishlist = getOrCreateByUser(userId);
         return wishlistHistoryRepository.findByWishlistIdOrderByActionAtDesc(wishlist.getId());
