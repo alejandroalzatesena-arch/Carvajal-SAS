@@ -4,9 +4,54 @@
   padding: 2rem;
 }
 
-.wishlist-container h2 {
+.wishlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.wishlist-header h2 {
   color: #1a237e;
-  margin-bottom: 1.5rem;
+  margin: 0;
+}
+
+.btn-history {
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 1px solid #1a237e;
+  color: #1a237e;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn-history:hover {
+  background: #e8eaf6;
+}
+
+.wishlist-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #e8eaf6;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.out-of-stock-alert {
+  color: #c62828;
+  font-weight: 600;
+}
+
+.total-estimate {
+  margin-left: auto;
+  font-weight: 700;
+  color: #1a237e;
 }
 
 .wishlist-card {
@@ -15,17 +60,17 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   padding: 1.25rem;
   margin-bottom: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  transition: border-color 0.2s;
   border-left: 4px solid #1a237e;
+  transition: border-color 0.2s;
 }
 
-.wishlist-card.out-of-stock {
+.wishlist-card.out-of-stock-item {
   border-left-color: #c62828;
-  background: #fff8f8;
+  background: #fffafa;
+}
+
+.item-main {
+  margin-bottom: 0.75rem;
 }
 
 .item-info h3 {
@@ -35,95 +80,139 @@
 }
 
 .item-price {
-  font-weight: 700;
-  color: #1a237e;
-  margin: 0.25rem 0;
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0.15rem 0 0.5rem;
 }
 
-.out-of-stock-msg {
+.stock-status-msg {
   color: #c62828;
-  font-size: 0.85rem;
-  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
   font-weight: 500;
 }
 
-.item-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
+.stock-status-msg.warning {
+  color: #e65100;
 }
 
-.quantity-control {
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.quantity-display {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.subtotal {
+  font-weight: 700;
+  color: #1a237e;
+  font-size: 1rem;
+}
+
+.quantity-editor {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  margin-bottom: 0.75rem;
 }
 
-.quantity-control button {
-  width: 28px;
-  height: 28px;
+.qty-btn {
+  width: 32px;
+  height: 32px;
   border: 1px solid #ddd;
   background: #f5f5f5;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+.qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qty-value {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
   font-size: 1rem;
 }
 
-.quantity-control span {
-  min-width: 24px;
-  text-align: center;
-  font-weight: 600;
+.edit-buttons {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .btn-save {
-  padding: 0.3rem 0.6rem;
+  padding: 0.4rem 0.8rem;
   background: #1a237e;
   color: #fff;
   border: none;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn-save:hover {
+  background: #283593;
 }
 
 .btn-cancel {
-  padding: 0.3rem 0.6rem;
+  padding: 0.4rem 0.8rem;
   background: transparent;
   border: 1px solid #ddd;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn-cancel:hover {
+  background: #f5f5f5;
 }
 
 .action-buttons {
   display: flex;
-  align-items: center;
   gap: 0.5rem;
 }
 
-.quantity-display {
-  font-size: 0.85rem;
-  color: #666;
-}
-
 .btn-edit {
-  padding: 0.3rem 0.6rem;
+  padding: 0.4rem 0.8rem;
   background: transparent;
   border: 1px solid #1a237e;
   color: #1a237e;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background: #e8eaf6;
 }
 
 .btn-remove {
-  padding: 0.3rem 0.6rem;
+  padding: 0.4rem 0.8rem;
   background: transparent;
   border: 1px solid #c62828;
   color: #c62828;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  transition: all 0.2s;
 }
 
 .btn-remove:hover {
@@ -131,19 +220,36 @@
   color: #fff;
 }
 
-.error-msg {
-  background: #ffebee;
-  color: #c62828;
-  padding: 0.8rem 1rem;
+.success-msg {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 0.6rem 1rem;
   border-radius: 4px;
   text-align: center;
   margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.error-msg {
+  background: #ffebee;
+  color: #c62828;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
 }
 
 .empty-state {
   text-align: center;
   padding: 3rem;
   color: #999;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  color: #ccc;
+  margin-bottom: 1rem;
 }
 
 .empty-state .btn-primary {
@@ -154,14 +260,37 @@
   color: #fff;
   text-decoration: none;
   border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.empty-state .btn-primary:hover {
+  background: #283593;
 }
 
 @media (max-width: 600px) {
-  .wishlist-card {
+  .wishlist-header {
     flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .wishlist-summary {
+    flex-wrap: wrap;
+  }
+
+  .total-estimate {
+    margin-left: 0;
   }
 
   .item-actions {
-    align-items: flex-start;
+    width: 100%;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .btn-edit, .btn-remove {
+    flex: 1;
   }
 }
