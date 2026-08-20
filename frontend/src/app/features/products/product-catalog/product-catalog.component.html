@@ -29,31 +29,42 @@
   </div>
 
   <div class="product-grid" *ngIf="!loading && filteredProducts.length > 0">
-    <div class="product-card" *ngFor="let product of filteredProducts">
+    <div class="product-card" *ngFor="let product of filteredProducts" [class.card-out-of-stock]="product.stock === 0">
       <div class="product-image">
         <img [src]="product.imageUrl || 'https://via.placeholder.com/300x200?text=Producto'" [alt]="product.name">
         <span class="product-category-tag">{{ product.category }}</span>
+        <div class="out-of-stock-overlay" *ngIf="product.stock === 0">
+          <span>Sin Stock</span>
+        </div>
       </div>
       <div class="product-info">
-        <h3>{{ product.name }}</h3>
+        <h3 [class.text-muted]="product.stock === 0">{{ product.name }}</h3>
         <p class="product-description">{{ product.description }}</p>
         <div class="product-footer">
-          <span class="product-price">{{ product.price | currency:'COP':'symbol':'1.0-0' }}</span>
+          <span class="product-price" [class.text-muted]="product.stock === 0">{{ product.price | currency:'COP':'symbol':'1.0-0' }}</span>
           <app-stock-badge [stock]="product.stock" [outOfStock]="product.stock === 0"></app-stock-badge>
         </div>
-        <button
-          *ngIf="authService.isAuthenticated()"
-          class="btn-wishlist"
-          [disabled]="product.stock === 0 || addingId === product.id"
-          [class.added]="addedProductId === product.id"
-          (click)="addToWishlist(product)">
-          <span *ngIf="addedProductId === product.id">✓ Agregado</span>
-          <span *ngIf="addedProductId !== product.id && addingId === product.id">Agregando...</span>
-          <span *ngIf="addedProductId !== product.id && addingId !== product.id">+ A lista de deseos</span>
-        </button>
-        <p class="login-hint" *ngIf="!authService.isAuthenticated()">
-          <a routerLink="/auth/login">Inicia sesión</a> para agregar a tu lista
-        </p>
+        <div class="product-actions">
+          <button
+            *ngIf="authService.isAuthenticated() && product.stock > 0"
+            class="btn-wishlist"
+            [disabled]="addingId === product.id"
+            [class.added]="addedProductId === product.id"
+            (click)="addToWishlist(product)">
+            <span *ngIf="addedProductId === product.id">✓ Agregado</span>
+            <span *ngIf="addedProductId !== product.id && addingId === product.id">Agregando...</span>
+            <span *ngIf="addedProductId !== product.id && addingId !== product.id">+ A lista de deseos</span>
+          </button>
+          <button
+            *ngIf="authService.isAuthenticated() && product.stock === 0"
+            class="btn-wishlist btn-disabled"
+            disabled>
+            No disponible
+          </button>
+          <p class="login-hint" *ngIf="!authService.isAuthenticated()">
+            <a routerLink="/auth/login">Inicia sesión</a> para agregar a tu lista
+          </p>
+        </div>
       </div>
     </div>
   </div>
