@@ -1,5 +1,5 @@
 INSERT INTO users (id, full_name, email, password) VALUES
-    (1, 'Cliente Demo Carvajal', 'cliente.demo@carvajal.com', 'carvajal123');
+    (1, 'Cliente Demo Carvajal', 'cliente.demo@carvajal.com', '$2a$10$cjMg0C6LnV.bxtHkWhAwwuFJUF44g2Od7.6CLaWfKEJShXqNzIaO.');
 
 INSERT INTO products (id, name, description, price, stock, image_url, category, active) VALUES
     (1,  'Portatil HP Pavilion 15',        'Core i5-1335U, 16GB RAM, 512GB SSD, 15.6" FHD, Windows 11.',       3199000.00, 25, 'https://picsum.photos/seed/hp-pavilion/300/300',  'Portatiles',   TRUE),
