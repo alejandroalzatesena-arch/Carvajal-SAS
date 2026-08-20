@@ -1,0 +1,22 @@
+<div class="history-container">
+  <h2>Historial de Lista de Deseos</h2>
+
+  <app-loading-spinner *ngIf="loading" message="Cargando historial..."></app-loading-spinner>
+
+  <div class="history-list" *ngIf="!loading && history.length > 0">
+    <div class="history-item" *ngFor="let item of history">
+      <span class="action-badge" [class]="getActionClass(item.action)">
+        {{ getActionLabel(item.action) }}
+      </span>
+      <div class="history-details">
+        <span class="product-name">{{ item.productNameSnapshot }}</span>
+        <span class="product-price">{{ item.productPriceSnapshot | currency:'COP':'symbol':'1.0-0' }}</span>
+        <span class="action-date">{{ item.actionAt | date:'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && history.length === 0">
+    <p>No hay historial disponible</p>
+  </div>
+</div>

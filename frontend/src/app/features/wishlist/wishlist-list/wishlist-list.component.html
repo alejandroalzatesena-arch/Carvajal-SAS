@@ -1,0 +1,39 @@
+<div class="wishlist-container">
+  <h2>Mi Lista de Deseos</h2>
+
+  <app-loading-spinner *ngIf="loading" message="Cargando lista..."></app-loading-spinner>
+
+  <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="wishlist-items" *ngIf="!loading && items.length > 0">
+    <div class="wishlist-card" *ngFor="let item of items" [class.out-of-stock]="item.outOfStock">
+      <div class="item-info">
+        <h3>{{ item.productName }}</h3>
+        <p class="item-price">{{ item.productPrice | currency:'COP':'symbol':'1.0-0' }}</p>
+        <app-stock-badge [stock]="item.availableStock" [outOfStock]="item.outOfStock"></app-stock-badge>
+        <p class="stock-status" *ngIf="item.outOfStock" class="out-of-stock-msg">
+          ⚠ {{ item.stockStatus }}
+        </p>
+      </div>
+      <div class="item-actions">
+        <div class="quantity-control" *ngIf="editingProductId === item.productId">
+          <button (click)="editQuantity = editQuantity > 1 ? editQuantity - 1 : 1">−</button>
+          <span>{{ editQuantity }}</span>
+          <button (click)="editQuantity = editQuantity + 1">+</button>
+          <button class="btn-save" (click)="updateQuantity(item)">Guardar</button>
+          <button class="btn-cancel" (click)="cancelEdit()">Cancelar</button>
+        </div>
+        <div class="action-buttons" *ngIf="editingProductId !== item.productId">
+          <span class="quantity-display">Cant: {{ item.desiredQuantity }}</span>
+          <button class="btn-edit" (click)="startEdit(item)">Editar</button>
+          <button class="btn-remove" (click)="removeItem(item)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && items.length === 0">
+    <p>Tu lista de deseos está vacía</p>
+    <a routerLink="/products" class="btn-primary">Ver productos</a>
+  </div>
+</div>

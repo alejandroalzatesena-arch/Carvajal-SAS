@@ -1,0 +1,35 @@
+<div class="catalog-container">
+  <h2>Catálogo de Productos</h2>
+
+  <app-loading-spinner *ngIf="loading" message="Cargando productos..."></app-loading-spinner>
+
+  <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="product-grid" *ngIf="!loading && products.length > 0">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-image">
+        <img [src]="product.imageUrl || 'https://via.placeholder.com/300x200?text=Producto'" [alt]="product.name">
+      </div>
+      <div class="product-info">
+        <span class="product-category">{{ product.category }}</span>
+        <h3>{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-footer">
+          <span class="product-price">{{ product.price | currency:'COP':'symbol':'1.0-0' }}</span>
+          <app-stock-badge [stock]="product.stock" [outOfStock]="product.stock === 0"></app-stock-badge>
+        </div>
+        <button
+          *ngIf="authService.isAuthenticated()"
+          class="btn-wishlist"
+          [disabled]="product.stock === 0 || addingId === product.id"
+          (click)="addToWishlist(product)">
+          {{ addingId === product.id ? 'Agregando...' : '+ A lista de deseos' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && products.length === 0">
+    <p>No hay productos disponibles</p>
+  </div>
+</div>

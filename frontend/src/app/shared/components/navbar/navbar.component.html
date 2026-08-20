@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a routerLink="/">Carvajal Wishlist</a>
+  </div>
+  <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+  <div class="navbar-links" [class.open]="menuOpen">
+    <a routerLink="/products" routerLinkActive="active" (click)="menuOpen = false">Productos</a>
+    <ng-container *ngIf="currentUser">
+      <a routerLink="/wishlist" routerLinkActive="active" (click)="menuOpen = false">Mi Lista</a>
+      <span class="user-name">{{ currentUser.fullName }}</span>
+      <button class="btn-logout" (click)="logout()">Salir</button>
+    </ng-container>
+    <ng-container *ngIf="!currentUser">
+      <a routerLink="/auth/login" routerLinkActive="active" (click)="menuOpen = false">Iniciar Sesión</a>
+      <a routerLink="/auth/register" routerLinkActive="active" (click)="menuOpen = false">Registrarse</a>
+    </ng-container>
+  </div>
+</nav>
