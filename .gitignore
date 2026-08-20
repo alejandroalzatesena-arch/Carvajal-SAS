@@ -1,10 +1,27 @@
+# ===========================
+# Java / Spring Boot
+# ===========================
 HELP.md
 target/
-.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# ===========================
+# IDEs
+# ===========================
+
+## IntelliJ IDEA ##
+.idea/
+*.iws
+*.iml
+*.ipr
+
+## Eclipse / STS ##
 .apt_generated
 .classpath
 .factorypath
@@ -13,13 +30,7 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
+## NetBeans ##
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,8 +40,80 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+## VS Code ##
 .vscode/
 
+# ===========================
+# Angular / Node.js (frontend/)
+# ===========================
+
+## Compiled output ##
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/bazel-out/
+
+## Node ##
+frontend/node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+package-lock.json
+
+## Angular ##
+frontend/.angular/
+
+## Testing ##
+frontend/coverage/
+frontend/connect.lock
+frontend/libpeerconnection.log
+frontend/testem.log
+frontend/typings/
+
+# ===========================
+# Docker
+# ===========================
+docker-compose.override.yml
+
+# ===========================
+# Environment / Secrets
+# ===========================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ===========================
+# OS files
+# ===========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===========================
+# Logs
+# ===========================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===========================
+# Build artifacts
+# ===========================
+*.jar
+*.war
+*.ear
+*.class
+
+# ===========================
+# Misc
+# ===========================
+.sass-cache/
+connect.lock
+coverage/
+.nyc_output/
 .claude/
 CLAUDE.md
